@@ -1,0 +1,200 @@
+diff --git a/tfhe-rs/tfhe/src/shortint/parameters/v1_1/classic/gaussian/p_fail_2_minus_128/ks_pbs.rs b/tfhe-rs/tfhe/src/shortint/parameters/v1_1/classic/gaussian/p_fail_2_minus_128/ks_pbs.rs
+index 7920830..397a085 100644
+--- a/tfhe-rs/tfhe/src/shortint/parameters/v1_1/classic/gaussian/p_fail_2_minus_128/ks_pbs.rs
++++ b/tfhe-rs/tfhe/src/shortint/parameters/v1_1/classic/gaussian/p_fail_2_minus_128/ks_pbs.rs
+@@ -316,35 +316,77 @@ pub const V1_1_PARAM_MESSAGE_2_CARRY_1_KS_PBS_GAUSSIAN_2M128: ClassicPBSParamete
+         }),
+     };
+ 
+-// p-fail = 2^-128.377, algorithmic cost ~ 110, 2-norm = 5
+-// Average number of encryptions of 0s ~ 17, peak noise ~ Variance(0.00000141649065433221)
+-pub const V1_1_PARAM_MESSAGE_2_CARRY_2_KS_PBS_GAUSSIAN_2M128: ClassicPBSParameters =
++// // p-fail = 2^-128.377, algorithmic cost ~ 110, 2-norm = 5
++// // Average number of encryptions of 0s ~ 17, peak noise ~ Variance(0.00000141649065433221)
++// pub const V1_1_PARAM_MESSAGE_2_CARRY_2_KS_PBS_GAUSSIAN_2M128: ClassicPBSParameters =
++//     ClassicPBSParameters {
++//         lwe_dimension: LweDimension(866),
++//         glwe_dimension: GlweDimension(1),
++//         polynomial_size: PolynomialSize(2048),
++//         lwe_noise_distribution: DynamicDistribution::new_gaussian_from_std_dev(StandardDev(
++//             2.046151696979124e-06,
++//         )),
++//         glwe_noise_distribution: DynamicDistribution::new_gaussian_from_std_dev(StandardDev(
++//             2.845267479601915e-15,
++//         )),
++//         pbs_base_log: DecompositionBaseLog(23),
++//         pbs_level: DecompositionLevelCount(1),
++//         ks_base_log: DecompositionBaseLog(3),
++//         ks_level: DecompositionLevelCount(5),
++//         message_modulus: MessageModulus(4),
++//         carry_modulus: CarryModulus(4),
++//         max_noise_level: MaxNoiseLevel::new(5),
++//         log2_p_fail: -128.377,
++//         ciphertext_modulus: CiphertextModulus::new_native(),
++//         encryption_key_choice: EncryptionKeyChoice::Big,
++//         modulus_switch_noise_reduction_params: Some(ModulusSwitchNoiseReductionParams {
++//             modulus_switch_zeros_count: LweCiphertextCount(1446),
++//             ms_bound: NoiseEstimationMeasureBound(288230376151711744f64),
++//             ms_r_sigma_factor: RSigmaFactor(13.128441378136914f64),
++//             ms_input_variance: Variance(3.38639994643900E-7f64),
++//         }),
++//     };
++
++// // Custom Parameter set for baseline
++// pub const V1_1_PARAM_MESSAGE_2_CARRY_2_KS_PBS_GAUSSIAN_2M128: ClassicPBSParameters = 
++//     ClassicPBSParameters {
++//         lwe_dimension: LweDimension(831),
++//         glwe_dimension: GlweDimension(1),
++//         polynomial_size: PolynomialSize(2048),
++//         lwe_noise_distribution: DynamicDistribution::new_gaussian_from_std_dev(StandardDev(2.325084026726674e-06)),
++//         glwe_noise_distribution: DynamicDistribution::new_gaussian_from_std_dev(StandardDev(7.28604160123004e-16)),
++//         pbs_base_log: DecompositionBaseLog(24),
++//         pbs_level: DecompositionLevelCount(1),
++//         ks_base_log: DecompositionBaseLog(3),
++//         ks_level: DecompositionLevelCount(6),
++//         message_modulus: MessageModulus(4),
++//         carry_modulus: CarryModulus(4),
++//         max_noise_level: MaxNoiseLevel::new(135),
++//         log2_p_fail: -128.0,
++//         ciphertext_modulus: CiphertextModulus::new_native(),
++//         encryption_key_choice: EncryptionKeyChoice::Big,
++//         modulus_switch_noise_reduction_params: None,
++//     };
++
++// Custom Parameter set for low noise double extract
++pub const V1_1_PARAM_MESSAGE_2_CARRY_2_KS_PBS_GAUSSIAN_2M128: ClassicPBSParameters = 
+     ClassicPBSParameters {
+-        lwe_dimension: LweDimension(866),
++        lwe_dimension: LweDimension(846),
+         glwe_dimension: GlweDimension(1),
+         polynomial_size: PolynomialSize(2048),
+-        lwe_noise_distribution: DynamicDistribution::new_gaussian_from_std_dev(StandardDev(
+-            2.046151696979124e-06,
+-        )),
+-        glwe_noise_distribution: DynamicDistribution::new_gaussian_from_std_dev(StandardDev(
+-            2.845267479601915e-15,
+-        )),
+-        pbs_base_log: DecompositionBaseLog(23),
++        lwe_noise_distribution: DynamicDistribution::new_gaussian_from_std_dev(StandardDev(1.7275307927396907e-06)),
++        glwe_noise_distribution: DynamicDistribution::new_gaussian_from_std_dev(StandardDev(7.28604160123004e-16)),
++        pbs_base_log: DecompositionBaseLog(24),
+         pbs_level: DecompositionLevelCount(1),
+         ks_base_log: DecompositionBaseLog(3),
+-        ks_level: DecompositionLevelCount(5),
++        ks_level: DecompositionLevelCount(6),
+         message_modulus: MessageModulus(4),
+         carry_modulus: CarryModulus(4),
+-        max_noise_level: MaxNoiseLevel::new(5),
+-        log2_p_fail: -128.377,
++        max_noise_level: MaxNoiseLevel::new(964),
++        log2_p_fail: -128.0,
+         ciphertext_modulus: CiphertextModulus::new_native(),
+         encryption_key_choice: EncryptionKeyChoice::Big,
+-        modulus_switch_noise_reduction_params: Some(ModulusSwitchNoiseReductionParams {
+-            modulus_switch_zeros_count: LweCiphertextCount(1446),
+-            ms_bound: NoiseEstimationMeasureBound(288230376151711744f64),
+-            ms_r_sigma_factor: RSigmaFactor(13.128441378136914f64),
+-            ms_input_variance: Variance(3.38639994643900E-7f64),
+-        }),
++        modulus_switch_noise_reduction_params: None,
+     };
+ 
+ // p-fail = 2^-128.419, algorithmic cost ~ 373, 2-norm = 10
+diff --git a/tfhe-rs/tfhe/src/shortint/server_key/mod.rs b/tfhe-rs/tfhe/src/shortint/server_key/mod.rs
+index 659f14a..948de47 100644
+--- a/tfhe-rs/tfhe/src/shortint/server_key/mod.rs
++++ b/tfhe-rs/tfhe/src/shortint/server_key/mod.rs
+@@ -26,6 +26,7 @@ pub use bivariate_pbs::{
+ };
+ pub use compressed::{CompressedServerKey, ShortintCompressedBootstrappingKey};
+ pub use modulus_switch_noise_reduction::*;
++use rayon::iter::{IndexedParallelIterator, IntoParallelRefMutIterator, ParallelIterator};
+ pub(crate) use scalar_mul::unchecked_scalar_mul_assign;
+ 
+ #[cfg(test)]
+@@ -1091,6 +1092,85 @@ impl ServerKey {
+         result
+     }
+ 
++    //double extract low noise
++    pub fn double_extract(&self, ctxt: &Ciphertext) -> (Ciphertext, Ciphertext) {
++        let message_modulus = self.message_modulus.0;
++        let carry_modulus = self.carry_modulus.0;
++        let block_modulus = message_modulus * carry_modulus;
++        let num_bits_in_block = block_modulus.ilog2();
++        let mut acc = GlweCiphertext::new(0, self.bootstrapping_key.glwe_size(), self.bootstrapping_key.polynomial_size(), self.ciphertext_modulus);
++        self.generate_carry_lut(&mut acc, message_modulus, carry_modulus, block_modulus as usize, num_bits_in_block);
++
++        let mut carry = ctxt.clone();
++        let mut message = ctxt.clone();
++        let mut temps = vec![ctxt.clone(); message_modulus as usize -1];
++        let box_size = self.bootstrapping_key.polynomial_size().0 / (block_modulus as usize);
++        if carry.is_trivial() {
++            self.trivial_pbs_assign(&mut carry, &self.generate_lookup_table(|x| x / message_modulus));
++            self.trivial_pbs_assign(&mut message, &self.generate_lookup_table(|x| x % message_modulus));
++            return (message, carry);
++        }
++        ShortintEngine::with_thread_local_mut(|engine| {
++            let (mut ciphertext_buffers, buffers) = engine.get_buffers(self);
++            match self.pbs_order {
++                PBSOrder::KeyswitchBootstrap => {
++                    keyswitch_lwe_ciphertext(
++                        &self.key_switching_key,
++                        &carry.ct,
++                        &mut ciphertext_buffers.buffer_lwe_after_ks,
++                    );
++                    apply_blind_rotate(&self.bootstrapping_key, &ciphertext_buffers.buffer_lwe_after_ks, &mut acc, buffers);
++                    extract_lwe_sample_from_glwe_ciphertext(&acc, &mut carry.ct, MonomialDegree(0));
++                    carry.set_noise_level(NoiseLevel::NOMINAL, self.max_noise_level);
++                    extract_lwe_sample_from_glwe_ciphertext(&acc, &mut message.ct, MonomialDegree(0));
++                    lwe_ciphertext_opposite_assign(&mut message.ct);
++                    message.set_noise_level(NoiseLevel::NOMINAL, self.max_noise_level);
++                    self.unchecked_scalar_mul_assign(&mut message, (message_modulus-1) as u8);
++                    temps.par_iter_mut().enumerate().for_each(|(index, temp)|{
++                        extract_lwe_sample_from_glwe_ciphertext(&acc, &mut temp.ct, MonomialDegree((index+1)*box_size));
++                        temp.set_noise_level(NoiseLevel::NOMINAL, self.max_noise_level);
++                    });
++                    temps.iter().for_each(|temp|{
++                        self.unchecked_add_assign(&mut message, temp);
++                    });
++                    lwe_ciphertext_plaintext_add_assign(&mut carry.ct, Plaintext((carry_modulus/2)*2u64.pow(63-num_bits_in_block)));
++                }
++                PBSOrder::BootstrapKeyswitch => {
++                    unreachable!();
++                }
++            }
++        });
++        carry.degree = Degree::new(carry_modulus-1);
++        message.degree = Degree::new(message_modulus-1);
++
++        (message, carry)
++    }
++
++    fn generate_carry_lut(&self, acc : &mut  GlweCiphertext<Vec<u64>>, message_modulus: u64, carry_modulus: u64, block_modulus: usize, num_bits_in_block: u32) 
++    {
++        // generate special LUT
++        let mut accumulator_view = acc.as_mut_view();
++
++        // N/(p/2) = size of each block
++        let box_size = self.bootstrapping_key.polynomial_size().0 / block_modulus;
++        let mut body = accumulator_view.get_mut_body();
++        let accumulator_u64 = body.as_mut();
++        for i in 0..block_modulus {
++            let index = i * box_size;
++            let mut f_eval = (i as u64)/message_modulus * 2u64.pow(63-num_bits_in_block);
++            f_eval = f_eval.wrapping_sub((carry_modulus/2) * 2u64.pow(63-num_bits_in_block));
++            accumulator_u64[index..index + box_size].fill(f_eval);
++        }
++        let half_box_size = box_size / 2;
++        // Negate the first half_box_size coefficients
++        for a_i in accumulator_u64[0..half_box_size].iter_mut() {
++            *a_i = (*a_i).wrapping_neg();
++        }
++
++        // Rotate the accumulator
++        accumulator_u64.rotate_left(half_box_size);
++    }
++
+     /// Compute a trivial shortint ciphertext with the dimension of the big LWE secret key from a
+     /// given value.
+     ///
